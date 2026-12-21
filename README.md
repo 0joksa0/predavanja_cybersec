@@ -2,6 +2,12 @@
 
 Paket za Vercel sa glasanjem preko interneta. Predavanje traje 90 minuta. U 46 slajdova staje 14 glasanja, 5 animiranih demonstracija, 7 stvarnih incidenata i 9 tabela pojmova. Izvori i predlozi pitanja su u vodiču.
 
+## Samostalno učenje
+
+Produkciona adresa (`/`) bez ikakvih parametara prikazuje javnu, samostalnu verziju predavanja — isti slajdovi, animacije, studije slučaja, tabele pojmova i pitanja, sa značkom „Samostalno učenje“ u zaglavlju. Odgovori na pitanja ostaju u pregledaču posetioca; ništa se ne šalje na server niti u Redis, pa stranica radi i bez aktivne sesije, bez prijave predavača i bez Upstash promenljivih. Beleške predavača i vodič nisu dostupni u ovom režimu. Ova stranica se generiše automatski pri svakom `npm run build` (i pri svakom Vercel deployu) iz istih izvornih fajlova kao i predavačka verzija — nije posebna kopija koju treba ručno održavati.
+
+Link sa QR koda i dalje otvara `/?s=KOD`, što tiho preusmerava na studentsku stranicu za glasanje (`public/vote.html`) umesto na samostalnu verziju. Ako student nema QR čitač, ručni unos koda je na `/vote.html` (ne na `/`).
+
 ## Postavljanje pre časa
 
 1. Raspakuj ZIP. U privatni Git repozitorijum stavi sadržaj direktorijuma u kojem se nalaze `vercel.json`, `package.json`, `public`, `src`, `lib` i `api`. Zadrži sve ove direktorijume. Ne objavljuj ZIP ili izvorni kod studentima jer sadrži odgovore.
@@ -21,7 +27,7 @@ Ove vrednosti se čuvaju na serveru. Ne stavljaj ih u Git, QR kod, URL, materija
 ## Proba sa dva uređaja
 
 - **Laptop** • Dodaj `/predavac.html` na produkcionu adresu. Prijavi se pre uključivanja projektora. Nova prijava stvara novu sesiju. Koristi jednu karticu za upravljanje. Taster **Q** prikazuje QR i kod od osam znakova.
-- **Telefon** • Isključi Wi-Fi i otvori QR preko mobilnog interneta. Druga mogućnost je početna stranica projekta i ručni unos koda. Na prvom slajdu telefon čeka pitanje.
+- **Telefon** • Isključi Wi-Fi i otvori QR preko mobilnog interneta. Druga mogućnost je `/vote.html` na produkcionoj adresi i ručni unos koda (početna stranica `/` sada prikazuje samostalnu verziju predavanja, ne ovaj unos). Na prvom slajdu telefon čeka pitanje.
 - **Provera** • Na laptopu pređi na slajd 2. Sačekaj nekoliko sekundi. Na telefonu glasaj A, pa B. Broj glasova na laptopu treba da ostane 1. Izaberi „Prikaži glasove“ i proveri da piše 100% uz B. Na telefonu više ne možeš da promeniš izbor. Pritisni razmak da pokažeš odgovor sa objašnjenjem.
 - **Nova runda** • Izaberi „Ponovi glasanje“. Broj glasova se vraća na nulu. Pređi na naslovni slajd tasterom Home. Po završetku probe možeš da zadržiš istu sesiju ako ima dovoljno vremena ili preko Q izabereš „Završi sesiju“ i otvoriš novu pred čas. Nova sesija ima nov QR.
 - **Kraj časa** • Preko Q izaberi „Završi sesiju“. Obriši projekciju pre otvaranja bilo kog administrativnog panela. Bez ručnog završetka sesija ističe četiri sata posle prijave.
@@ -40,7 +46,7 @@ Predloži da se prvo glasa samostalno. Zaključaj pitanje prikazom raspodele. Po
 | T | Svetla ili tamna tema |
 | M / N / F | Sadržaj, beleške i prikaz preko celog ekrana |
 
-Beleške na ekranu predavača vidi i publika ako je ekran preslikan. Na drugom uređaju otvori **Vodic-za-predavaca-v3.html**. **Ko-ima-pristup-v3.html** je samostalna verzija za pripremu i rezervu, bez prijema glasova. Nema potrebe za lokalnim serverom.
+Beleške na ekranu predavača vidi i publika ako je ekran preslikan. Na drugom uređaju otvori **Vodic-za-predavaca-v3.html**. **Ko-ima-pristup-v3.html** je samostalna verzija za pripremu i rezervu predavača, sa beleškama i vodičem, bez prijema glasova. Nema potrebe za lokalnim serverom. Ovo nije isto što i javna stranica za samostalno učenje na `/` — ona nema beleške ni vodič i namenjena je studentima, ne predavaču.
 
 ## Kako radi glasanje
 
@@ -52,7 +58,7 @@ Beleške na ekranu predavača vidi i publika ako je ekran preslikan. Na drugom u
 
 ## Izmene i provera
 
-Uredi `src/lecture.js` za tekst, ponuđene odgovore, izvore i beleške. Tačan izbor je `key` od 0 do 3. Izmene animacija su u `src/diagrams.js`, kontrole u `src/app.js`, a izgled u `src/shell.html`. Zadrži redosled identifikatora i zbir od 90 minuta ili prilagodi provere u skripti. Za ponovno generisanje pokreni `npm run build` iz korena projekta. Vercel isto radi pri svakom buildu.
+Uredi `src/lecture.js` za tekst, ponuđene odgovore, izvore i beleške. Tačan izbor je `key` od 0 do 3. Izmene animacija su u `src/diagrams.js`, kontrole u `src/app.js`, a izgled u `src/shell.html`. Zadrži redosled identifikatora i zbir od 90 minuta ili prilagodi provere u skripti. Za ponovno generisanje pokreni `npm run build` iz korena projekta — isti build piše `Ko-ima-pristup-v3.html`, `Vodic-za-predavaca-v3.html`, `lib/material.js` i `public/index.html` (javna stranica za samostalno učenje) iz istih izvornih fajlova. Vercel isto radi pri svakom deployu. `public/vote.html` (studentsko glasanje telefonom) i `public/predavac.html` (prijava predavača) su ručno održavani statički fajlovi, van ovog koraka.
 
 `npm test` proverava materijal i ponašanje bez konfiguracije. Za opcioni integracioni test postavi iste tri promenljive u okruženju terminala, upotrebi izdvojenu test bazu i pokreni `TEST_REDIS=yes npm test`. Taj test koristi Redis komande, kreira dve privremene sesije i prolazi svih 14 pitanja. U isporučenom paketu nema stvarnih kredencijala.
 

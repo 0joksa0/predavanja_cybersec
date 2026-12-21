@@ -1481,6 +1481,40 @@
             display: inline-flex
         }
 
+        .onlystudy {
+            display: none
+        }
+
+        body.study .onlystudy {
+            display: inline-flex
+        }
+
+        body.study .notesbtn {
+            display: none
+        }
+
+        .studytag {
+            display: none;
+            font-size: var(--small);
+            font-weight: 700;
+            letter-spacing: .03em;
+            color: var(--ink);
+            background: var(--lime);
+            padding: .3em .75em;
+            border-radius: 999px;
+            white-space: nowrap
+        }
+
+        body.study .studytag {
+            display: inline-flex
+        }
+
+        @media(max-width:400px) {
+            .studytag {
+                display: none !important
+            }
+        }
+
         .status {
             font-size: var(--small);
             color: var(--muted)
@@ -2328,17 +2362,20 @@
 <body>
     <div id="app">
         <header class="bar">
-            <button class="brand" data-do="home" aria-label="Naslovna strana"><svg viewBox="0 0 36 24" fill="none"
-                    aria-hidden="true">
-                    <path d="M1 21 11 3H17L7 21ZM11 21 21 3H27L17 21ZM21 21 31 3H36L26 21Z" fill="#d2fb59" />
-                </svg> FON <span class="slash">/</span><span class="chap" id="topic"></span></button>
+            <div class="flexrow" style="gap:.65em;min-width:0">
+                <button class="brand" data-do="home" aria-label="Naslovna strana"><svg viewBox="0 0 36 24" fill="none"
+                        aria-hidden="true">
+                        <path d="M1 21 11 3H17L7 21ZM11 21 21 3H27L17 21ZM21 21 31 3H36L26 21Z" fill="#d2fb59" />
+                    </svg> FON <span class="slash">/</span><span class="chap" id="topic"></span></button>
+                <span class="studytag">Samostalno učenje</span>
+            </div>
             <nav class="navtools" aria-label="Alati"><button class="quiet" data-do="theme" aria-label="Tema"><svg
                         class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle r="9" cx="12" cy="12" />
                         <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
                     </svg></button><button class="quiet onlylive" data-do="qr" title="QR kod i adresa za glasanje (Q)"
                     aria-label="Prikaži QR kod">{{QR}}<span>Glasanje</span></button><button class="quiet" data-do="menu"
-                    title="Sadržaj (M)" aria-label="Sadržaj">{{MENU}}<span>Sadržaj</span></button><button class="quiet"
+                    title="Sadržaj (M)" aria-label="Sadržaj">{{MENU}}<span>Sadržaj</span></button><button class="quiet notesbtn"
                     data-do="notes" title="Beleške na ovom ekranu (N)"
                     aria-label="Beleške">{{NOTES}}<span>Beleške</span></button><button class="quiet" data-do="help"
                     title="Uputstvo i prečice (?)" aria-label="Uputstvo">{{HELP}}</button><button class="quiet"
@@ -2356,6 +2393,7 @@
     </dialog>
     <script>
         const liveCfg =/*CONFIG*/null;
+        const studyMode =/*STUDY*/false;
         {{DATA}}
         {{DIAGRAMS}}
         {{APP}}

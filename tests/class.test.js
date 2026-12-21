@@ -15,10 +15,20 @@ test('Materijal i klijentske skripte',()=>{
  assert.equal(polls.length,14);
  assert.equal(new Set(polls.map(x=>x.id)).size,14);
  for(const p of polls){assert.equal(p.options.length,4);assert.ok(p.options[p.key]&&p.answer)}
- for(const page of [html,...['index','predavac'].map(x=>readFileSync('public/'+x+'.html','utf8'))]){
+ for(const page of [html,...['index','vote','predavac'].map(x=>readFileSync('public/'+x+'.html','utf8'))]){
    new Function(page.split('<script>')[1].split('</script>')[0])
  }
- assert.ok(!readFileSync('public/index.html','utf8').includes(polls[0].answer));
+ assert.ok(!readFileSync('public/vote.html','utf8').includes(polls[0].answer));
+ assert.ok(!readFileSync('public/predavac.html','utf8').includes(polls[0].answer));
+});
+test('Samostalno učenje je nezavisno od sesije i servera',()=>{
+ const page=readFileSync('public/index.html','utf8');
+ assert.ok(page.includes('const studyMode =/*STUDY*/true;'));
+ assert.ok(page.includes('const liveCfg =/*CONFIG*/null;'));
+ assert.ok(page.includes('Samostalno učenje'));
+ assert.ok(!page.includes('PRESENTER_SECRET'));
+ assert.ok(!page.includes('UPSTASH'));
+ new Function(page.split('<script>')[1].split('</script>')[0]);
 });
 test('Zatvoreno bez konfiguracije',async()=>{
  const before=process.env.PRESENTER_SECRET;
