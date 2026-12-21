@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(p,'utf8'),b64=p=>fs.readFileSync(p).toString('base
 const set={...require('./icons.json'),OFL:read(dir+'OFL.txt').replaceAll('--','- -'),REG:b64(dir+'SpaceGrotesk_400Regular.ttf'),BOLD:b64(dir+'SpaceGrotesk_700Bold.ttf'),DATA:read('lecture.js'),APP:read('app.js'),DIAGRAMS:read('diagrams.js')};
 
 let html=read('shell.html');for(let i=0;i<2;i++)html=html.replace(/\{\{([A-Z]+)\}\}/g,(all,k)=>set[k]||all);
-if(html.match(/\{\{[A-Z]+\}\}/))throw Error('Missing variable');
+if(html.includes('{{'))throw Error('Missing variable');
 html=html.replace(/<\/html>\s*$/i,'<!--\n'+read('LICENSE-lucide.txt').replaceAll('--','- -')+'\n--></html>');
 const js=html.split('<script>')[1].split('</script>')[0];new Function(js);const all=Function(set.DATA+';return slides;')();
 if(all.at(-1).end!==90)throw Error('Schedule');const polls=all.filter(q=>q.type==='poll').map(({id,title,context,options,key,answer})=>({id,title,context,options,key,answer}));
