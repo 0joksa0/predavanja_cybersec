@@ -232,18 +232,18 @@ const slides = [
   "type": "poll",
   "min": 2,
   "title": "Šta nam govori HTTPS?",
-  "context": "Otvorili ste link iz mejla. Pregledač prihvata sertifikat, ali još ne znate da li organizator stipendije koristi taj sajt. Šta pouzdano znate?",
+  "context": "Otvorili ste link iz mejla. Pretraživač prihvata sertifikat, ali još ne znate da li organizator stipendije koristi taj sajt. Šta pouzdano znate?",
   "options": [
    "Izdavalac sertifikata proverio je ko organizuje konkurs.",
    "Ko prati mrežu ne vidi ni kada ni koliko podataka šaljem.",
    "Samo komisija za stipendije može da pročita prijavu.",
-   "Pregledač je proverio sertifikat za taj domen i šifrovao vezu."
+   "Pretraživač je proverio sertifikat za taj domen i šifrovao vezu."
   ],
   "key": 3,
   "answer": "Veza je zaštićena do sajta koji ste otvorili. I prevarant može da dobije važeći sertifikat za svoj domen i pročita sve što mu pošaljete.",
   "notes": [
-   "Traži da precizno imenuju oba kraja veze. Sa kojim serverom je pregledač uspostavio vezu, a kome je korisnik hteo da pošalje podatke?",
-   "Pitaj šta se menja na javnom Wi-Fi-ju ako pregledač i server ispravno koriste TLS."
+   "Traži da precizno imenuju oba kraja veze. Sa kojim serverom je pretraživač uspostavio vezu, a kome je korisnik hteo da pošalje podatke?",
+   "Pitaj šta se menja na javnom Wi-Fi-ju ako pretraživač i server ispravno koriste TLS."
   ],
   "refs": [
    "tls",
@@ -691,7 +691,7 @@ const slides = [
   "notes": [
    "Pritisni K da sakriješ objašnjenja. Daj studentima 20 sekundi da svojim rečima objasne jedan pojam iz primera. Ponovo pritisni K.",
    "Koja zaštita zavisi od toga da čovek prepozna tuđi zahtev, a koja proverava domen?",
-   "Korisnik može greškom prihvatiti push. Kod passkey prijave pregledač i autentikator vezuju prijavu za odgovarajući servis."
+   "Korisnik može greškom prihvatiti push. Kod passkey prijave pretraživač i autentikator vezuju prijavu za odgovarajući servis."
   ],
   "refs": [
    "uber",

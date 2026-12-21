@@ -2628,18 +2628,18 @@
   "type": "poll",
   "min": 2,
   "title": "Šta nam govori HTTPS?",
-  "context": "Otvorili ste link iz mejla. Pregledač prihvata sertifikat, ali još ne znate da li organizator stipendije koristi taj sajt. Šta pouzdano znate?",
+  "context": "Otvorili ste link iz mejla. Pretraživač prihvata sertifikat, ali još ne znate da li organizator stipendije koristi taj sajt. Šta pouzdano znate?",
   "options": [
    "Izdavalac sertifikata proverio je ko organizuje konkurs.",
    "Ko prati mrežu ne vidi ni kada ni koliko podataka šaljem.",
    "Samo komisija za stipendije može da pročita prijavu.",
-   "Pregledač je proverio sertifikat za taj domen i šifrovao vezu."
+   "Pretraživač je proverio sertifikat za taj domen i šifrovao vezu."
   ],
   "key": 3,
   "answer": "Veza je zaštićena do sajta koji ste otvorili. I prevarant može da dobije važeći sertifikat za svoj domen i pročita sve što mu pošaljete.",
   "notes": [
-   "Traži da precizno imenuju oba kraja veze. Sa kojim serverom je pregledač uspostavio vezu, a kome je korisnik hteo da pošalje podatke?",
-   "Pitaj šta se menja na javnom Wi-Fi-ju ako pregledač i server ispravno koriste TLS."
+   "Traži da precizno imenuju oba kraja veze. Sa kojim serverom je pretraživač uspostavio vezu, a kome je korisnik hteo da pošalje podatke?",
+   "Pitaj šta se menja na javnom Wi-Fi-ju ako pretraživač i server ispravno koriste TLS."
   ],
   "refs": [
    "tls",
@@ -3087,7 +3087,7 @@
   "notes": [
    "Pritisni K da sakriješ objašnjenja. Daj studentima 20 sekundi da svojim rečima objasne jedan pojam iz primera. Ponovo pritisni K.",
    "Koja zaštita zavisi od toga da čovek prepozna tuđi zahtev, a koja proverava domen?",
-   "Korisnik može greškom prihvatiti push. Kod passkey prijave pregledač i autentikator vezuju prijavu za odgovarajući servis."
+   "Korisnik može greškom prihvatiti push. Kod passkey prijave pretraživač i autentikator vezuju prijavu za odgovarajući servis."
   ],
   "refs": [
    "uber",
@@ -3861,9 +3861,9 @@ const sources = {
 };
         const runs={
 tls:[
-[['Zahtev','Plaintext','Pregledač priprema poruku „Prijava 418“. Šta može da vidi neko ko prati mrežni saobraćaj?'],['Veza','HTTP','Pregledač koristi nezaštićenu vezu. Nema TLS provere identiteta servera.'],['Prenos','Packet sniffing','Sniffer može da pročita sadržaj koji prolazi ovom vezom.'],['Prijem','Ko vidi sadržaj?','Poruku mogu da pročitaju i server i osoba koja prati saobraćaj.']],
-[['Zahtev','Plaintext','Ista poruka ovog puta ide na poznati domen preko HTTPS-a.'],['Veza','TLS handshake','Pregledač proverava sertifikat za kampus.example. Klijent i server uspostavljaju ključeve sesije.'],['Prenos','Ciphertext','Sadržaj je šifrovan. Sniffer i dalje vidi da postoji saobraćaj.'],['Prijem','Decryption','Odredišni server dešifruje zahtev. Posmatrač na mreži i dalje vidi ciphertext.']],
-[['Zahtev','Promena odredišta','Link iz poruke vodi na provera.test, sajt koji kontroliše napadač.'],['Veza','TLS handshake','Sertifikat važi za provera.test. Pregledač je proverio baš taj domen.'],['Prenos','Ciphertext','Mrežni posmatrač opet vidi šifrovani sadržaj. Ko je na drugom kraju veze?'],['Prijem','Phishing','Napadač može da pročita poruku na svom serveru. Pre unosa podataka proverite adresu sajta.']]],
+[['Zahtev','Plaintext','Pretraživač priprema poruku „Prijava 418“. Šta može da vidi neko ko prati mrežni saobraćaj?'],['Veza','HTTP','Pretraživač koristi nezaštićenu vezu. Nema TLS provere identiteta servera.'],['Prenos','Packet sniffing','Sniffer može da pročita sadržaj koji prolazi ovom vezom.'],['Prijem','Ko vidi sadržaj?','Poruku mogu da pročitaju i server i osoba koja prati saobraćaj.']],
+[['Zahtev','Plaintext','Ista poruka ovog puta ide na poznati domen preko HTTPS-a.'],['Veza','TLS handshake','Pretraživač proverava sertifikat za kampus.example. Klijent i server uspostavljaju ključeve sesije.'],['Prenos','Ciphertext','Sadržaj je šifrovan. Sniffer i dalje vidi da postoji saobraćaj.'],['Prijem','Decryption','Odredišni server dešifruje zahtev. Posmatrač na mreži i dalje vidi ciphertext.']],
+[['Zahtev','Promena odredišta','Link iz poruke vodi na provera.test, sajt koji kontroliše napadač.'],['Veza','TLS handshake','Sertifikat važi za provera.test. Pretraživač je proverio baš taj domen.'],['Prenos','Ciphertext','Mrežni posmatrač opet vidi šifrovani sadržaj. Ko je na drugom kraju veze?'],['Prijem','Phishing','Napadač može da pročita poruku na svom serveru. Pre unosa podataka proverite adresu sajta.']]],
 reuse:[
 [['Portal za praksu','Password reuse','Na sva tri naloga koristite lozinku A. U ovom primeru MFA je isključen.'],['Curenje','Data breach','Napadač je došao do vaše mejl adrese i lozinke sa portala za praksu.'],['Provera','Credential stuffing','Istom adresom i lozinkom napadač može da se prijavi i na druga dva naloga.'],['Ishod','Account takeover','Napadač sada ima pristup i drugim nalozima. Promenite lozinke i proverite aktivne sesije.']],
 [['Portal za praksu','Unique passwords','Svaki servis ima drugačiju lozinku. Slova A, B i C zamenjuju stvarne vrednosti.'],['Curenje','Data breach','Podaci portala su opet otkriveni, uključujući lozinku A.'],['Provera','Različite lozinke','Lozinka A ne odgovara ni mejlu ni cloud nalogu.'],['Ishod','Ograničena šteta','Napadač nije uspeo da se prijavi na druga dva servisa. Promenite lozinku na portalu i proverite kojim je podacima mogao da pristupi.']]],
@@ -3980,7 +3980,7 @@ function guide(){if(studyMode)return;let w=window.open('','_blank');if(!w){showD
 w.document.open();w.document.write(guideSource());w.document.close();w.opener=null;w.location.hash='s'+current}
 function guideSource(){return '<!doctype html><html lang="sr-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vodič za predavača / Ko ima pristup?</title><style>body{font:18px/1.5 system-ui,sans-serif;color:#172129;margin:0 auto;max-width:840px;padding:22px}table{border-collapse:collapse;text-align:left;width:100%;font-size:.9em}th,td{border-bottom:1px solid #c6d1cf;padding:.6em;vertical-align:top;overflow-wrap:anywhere}a{color:#005568;overflow-wrap:anywhere}h1,h2,h3{line-height:1.18;letter-spacing:-.025em}h3{margin:.75em 0 .25em}ul{margin-top:.35em;padding-left:1.3em}p{margin:.45em 0}li+li{margin-top:.35em}.clock,.accent{color:#236033;font-weight:bold}article{border-top:1px solid #adb9be;margin:28px 0;padding:12px 0}nav{display:flex;flex-direction:column;gap:8px}button{border:0;border-radius:6px;background:#182a24;color:#fff;padding:10px 18px;font:inherit;cursor:pointer}strong{display:block;margin-top:1em}@media print{body{font-size:11pt;padding:0}nav,button,article>a{display:none}article{break-inside:avoid;margin:12px 0}h2,h3{break-after:avoid}a{color:inherit}}</style></head><body><h1 id="start">Ko ima pristup?</h1><p>FON / Sajber bezbednost za prvu godinu</p><p>90 minuta, 14 glasanja, 5 animiranih demonstracija. Primeri sa domenima .example i .test su izmišljeni. Devet tabela povezuje pojmove sa odlukama iz slučajeva. Izvori su uz svaki slajd. Svako pitanje ima po jedan najbolji odgovor.</p><p>Na Vercel adresi otvori /predavac.html pre deljenja ekrana, prijavi se i proveri glasanje drugim uređajem. Sa studentima deli samo QR iz prezentacije. U HTML pregledu nema prikupljanja glasova. Odgovor otkrij tek posle obrazloženja dva različita izbora. U verziji za glasanje telefonom otvori QR kod tasterom Q. Posle glasanja prvo prikaži raspodelu glasova, pa otkrij odgovor. Pri povratku na pitanje glasanje kreće iznova.</p><p>T menja temu, K skriva i vraća objašnjenja termina. U studijama slučaja razmak otkriva sledeću činjenicu, a zatim predlog mere. Strelice menjaju slajd, razmak otkriva odgovor ili pokreće animaciju, M otvara sadržaj, F uključuje ceo ekran. Na animacijama koristi ↑ i ↓ za pojedinačne korake i R za ponovno prikazivanje. Beleške se vide na projektoru ako su otvorene na istom ekranu. Ovaj vodič možeš da otvoriš odvojeno ili odštampaš.</p><p>Ako kasniš, preskoči poređenje hash vrednosti i skrati vežbu u paru. Sačuvaj vreme za oporavak naloga i poslednja dva glasanja.</p><button onclick="window.print()">Štampaj vodič</button><h2>Raspored</h2><nav>'+chapters.map((name,i)=>{const a=slides.filter(s=>s.ch===i);return '<a href="#s'+a[0].id+'">'+a[0].start+'–'+a[a.length-1].end+' min / '+name+'</a>'}).join('')+'</nav>'+slides.map(s=>'<article id="s'+s.id+'"><h2>'+nm(s.id+1)+' / '+chapters[s.ch]+'</h2>'+notesHTML(s)+'<a href="#start">Na početak</a></article>').join('')+'</body></html>'}
 function help(){
- const second=liveCfg?'Za povezivanje telefona pritisni Q. Svako pitanje otvara glasanje. Prikaz raspodele zaključava odgovore.':studyMode?'Ovo je samostalno učenje. Odgovor i objašnjenje ostaju u ovom pregledaču i ne šalju se na server. Pitanja možeš ponavljati bez ograničenja.':'Ovo je pregled. Za glasanje telefonom otvori /predavac.html na Vercel adresi.';
+ const second=liveCfg?'Za povezivanje telefona pritisni Q. Svako pitanje otvara glasanje. Prikaz raspodele zaključava odgovore.':studyMode?'Ovo je samostalno učenje. Odgovor i objašnjenje ostaju u ovom pretraživaču i ne šalju se na server. Pitanja možeš ponavljati bez ograničenja.':'Ovo je pregled. Za glasanje telefonom otvori /predavac.html na Vercel adresi.';
  const tools='<h3>Alati</h3><p>T menja temu, K skriva i vraća značenja termina, M otvara sadržaj, F prikazuje ceo ekran.'+(studyMode?'':' N otvara beleške na istom ekranu.')+' Esc zatvara otvoreni prozor.</p>'+(studyMode?'':'<p>'+btn('guide','Otvori vodič','btn')+'</p>');
  showDialog('Upravljanje predavanjem','<p>Slajdove menjaj strelicama levo i desno ili tasterima Page Up i Page Down. Tasteri Home i End vode na početak i kraj.</p><h3>Glasanje</h3><p>Odgovor grupe označi klikom ili tasterom A, B, C ili D. Pritisni razmak da otkriješ rešenje. Izbor nije obavezan.</p><p>'+second+'</p><h3>Animacije</h3><p>Razmak pokreće ili pauzira animaciju. Koraci na liniji omogućavaju da zastaneš na jednom događaju. Taster R ponavlja trenutni scenario.</p>'+tools+'<p class="noteAlert">Sve simulacije koriste izmišljene podatke. Studije slučaja imaju izvore u beleškama.</p>')
 }
@@ -4083,7 +4083,7 @@ function action(op,n){switch(op){
  case 'next':go(current+1);break;case 'prev':go(current-1);break;case 'home':go(0,true);break;
  case 'notes':showNotes();break;case 'menu':showMenu();break;case 'guide':guide();break;case 'close':modal.close();break;
  case 'help':help();break;case 'qr':showQR();break;case 'jump':if(modal.open)modal.close();go(n);break;
- case 'full': if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>showDialog('Ceo ekran','<p>Otvori prezentaciju u zasebnom prozoru pregledača i pritisni F11.</p>'));else showDialog('Ceo ekran','<p>Koristi prikaz preko celog ekrana u meniju pregledača.</p>');break;
+ case 'full': if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>showDialog('Ceo ekran','<p>Otvori prezentaciju u zasebnom prozoru pretraživača i pritisni F11.</p>'));else showDialog('Ceo ekran','<p>Koristi prikaz preko celog ekrana u meniju pretraživača.</p>');break;
  case 'choose':choose(n);break;case 'answer':answer();break;case 'retry':go(current,true);break;
  case 'results':finishPoll('close');break;
  case 'sub':changeSub(n);break;case 'stage':toStep(n);break;case 'play':playLab();break;case 'mode':mode=n;toStep(0);break;
