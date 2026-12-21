@@ -1,0 +1,7 @@
+{
+  "name": "fon-ko-ima-pristup",
+  "private": true,
+  "type": "module",
+  "engines": {"node": "22.x"},
+  "scripts": {"build":"node src/build.cjs","test":"node --test tests/*.test.js"}
+}

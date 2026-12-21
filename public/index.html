@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="sr-Latn">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Ko ima pristup? / Glasanje</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            --primary: #d2fb59;
+            --ink: #0a0e0f;
+            color: #f5f6f2;
+            background: var(--ink);
+            margin: 0 auto;
+            font: 17px/1.4 system-ui, sans-serif;
+            max-width: 660px;
+            padding: 22px 20px 44px
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: clamp(24px, 6vh, 64px)
+        }
+
+        .logo {
+            font-weight: 750;
+            letter-spacing: -.035em
+        }
+
+        .logo b {
+            color: var(--primary);
+            letter-spacing: -.08em;
+            margin-right: 10px
+        }
+
+        #conn {
+            color: #a6b3b6;
+            font-size: 13px
+        }
+
+        #info {
+            font-size: 13px;
+            color: var(--primary);
+            letter-spacing: .08em;
+            font-weight: 700;
+            text-transform: uppercase
+        }
+
+        h1 {
+            font-size: clamp(28px, 7.5vw, 42px);
+            line-height: 1.06;
+            letter-spacing: -.042em;
+            margin: .5em 0
+        }
+
+        p {
+            margin: .7em 0 1em;
+            color: #ccd2d1
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+            gap: .85em;
+            text-align: left;
+            padding: 14px 2px;
+            border: 0;
+            border-top: 1px solid #36403f;
+            color: inherit;
+            background: transparent;
+            font: inherit;
+            font-size: 16px;
+            width: 100%;
+            cursor: pointer
+        }
+
+        button>span {
+            overflow-wrap: anywhere;
+            min-width: 0
+        }
+
+        button b {
+            border-radius: 50%;
+            border: 1px solid #778782;
+            min-width: 32px;
+            height: 32px;
+            text-align: center;
+            line-height: 30px;
+            font-size: 15px
+        }
+
+        button.selected {
+            color: var(--primary)
+        }
+
+        button.selected b {
+            color: var(--ink);
+            background: var(--primary);
+            border-color: var(--primary)
+        }
+
+        button.wrong {
+            color: #ff927d
+        }
+
+        button.wrong b {
+            color: #ff927d;
+            background: none;
+            border-color: #ff927d
+        }
+
+        button:disabled {
+            cursor: auto;
+            opacity: 1
+        }
+
+        button:focus-visible {
+            outline: 2px solid #8de4fa
+        }
+
+        #box {
+            border-bottom: 1px solid #36403f
+        }
+
+        #msg {
+            font-size: 16px;
+            color: var(--primary)
+        }
+
+        footer {
+            margin-top: 2.5em;
+            color: #92a3a3;
+            font-size: 13px
+        }
+
+        .offline {
+            color: #ffad95 !important
+        }
+
+        .mono {
+            font: 14px/1.45 monospace
+        }
+
+        @media(max-height:700px) {
+            header {
+                margin-bottom: 20px
+            }
+
+            button {
+                padding: 11px 0
+            }
+
+            body {
+                padding-top: 15px;
+                font-size: 16px
+            }
+        }
+
+        body.light {
+            --primary: #006452;
+            --ink: #f7f9f6;
+            color: #102723;
+            color-scheme: light
+        }
+
+        .light :is(#conn, footer, p) {
+            color: #3b524d
+        }
+
+        .light .offline,
+        .light button.wrong,
+        .light button.wrong b {
+            color: #ac301e !important
+        }
+
+        #theme {
+            width: auto;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 6px 8px;
+            border: 1px solid var(--primary);
+            border-radius: 6px;
+            color: var(--primary)
+        }
+
+        input {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            font-size: 20px;
+            letter-spacing: .12em;
+            background: transparent;
+            color: inherit;
+            border: 1px solid #7f9390;
+            border-radius: 6px;
+            margin: 10px 0 16px
+        }
+
+        #join button {
+            background: var(--primary);
+            border: 0;
+            border-radius: 6px;
+            color: var(--ink);
+            padding: 15px;
+            font-weight: 700;
+            justify-content: center
+        }
+    </style>
+</head>
+
+<body class="light">
+    <header>
+        <div class="logo"><b>///</b> FON</div><span id="conn">Povezivanje…</span><button id="theme" type="button">Tamna
+            tema</button>
+    </header>
+    <div id="info">Glasanje</div>
+    <h1 id="title">Ko ima pristup?</h1>
+    <p id="question">Prvo pitanje će se pojaviti kada predavač otvori glasanje.</p>
+    <form id="join" hidden><label for="code">Kod sesije</label><input id="code" name="s" maxlength="8"
+            autocapitalize="characters" autocomplete="off" required pattern="[a-fA-F0-9]{8}"><button
+            type="submit">Pridruži se</button></form>
+    <div id="box"></div>
+    <p role="status" id="msg"></p>
+    <footer>Glasanje bez imena i indeksa. Ostavite ovu karticu otvorenu. Izbor možete promeniti do zatvaranja pitanja.
+    </footer>
+    <script>
+        'use strict';
+        const $ = id => document.getElementById(id);
+        const endpoint = (new URL(location.href).searchParams.get('s') || '').trim().toUpperCase();
+        function theme(light) {
+            document.body.classList.toggle('light', light);
+            $('theme').textContent = light ? 'Tamna tema' : 'Svetla tema';
+            try {localStorage.setItem('fon-theme', light ? 'light' : 'dark')} catch { }
+        }
+        try {theme(localStorage.getItem('fon-theme') !== 'dark')} catch { }
+        $('theme').onclick = () => theme(!document.body.classList.contains('light'));
+        function join(text) {
+            $('join').hidden = false; $('question').textContent = text; $('box').replaceChildren(); $('msg').textContent = ''; $('title').textContent = 'Ko ima pristup?'; $('info').textContent = 'Glasanje'; $('conn').textContent = '';
+        }
+        const abc = 'ABCD';
+        let id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+        try {id = sessionStorage.getItem(endpoint) || id; sessionStorage.setItem(endpoint, id)} catch { }
+        let cur = null, chosen = -1, sending = false, revision = 0;
+        function remember() {try {sessionStorage.setItem(endpoint + '/v', JSON.stringify([cur.round, chosen]))} catch { } }
+        function connection(ok) {
+            $('conn').textContent = ok ? 'Povezano' : 'Prekid veze · pokušavam opet';
+            $('conn').classList.toggle('offline', !ok);
+        }
+        function draw() {
+            const {phase, options, answer, key} = cur;
+            $('info').textContent = phase === 'waiting' ? 'Sajber bezbednost' : 'Glasanje ' + cur.no + ' / ' + cur.total;
+            $('title').textContent = cur.title || 'Ko ima pristup?';
+            $('question').textContent = cur.context || 'Prati predavanje. Sledeće pitanje pojaviće se ovde kada počne glasanje.';
+            const box = $('box'); box.replaceChildren();
+            for (const [i, option] of (options || []).entries()) {
+                const b = document.createElement('button'), k = document.createElement('b'), t = document.createElement('span');
+                k.textContent = abc[i]; t.textContent = option;
+                if (option.startsWith('https:')) t.className = 'mono';
+                b.append(k, t); b.type = 'button';
+                b.disabled = sending || phase !== 'open'; b.setAttribute('aria-pressed', String(chosen === i));
+                if (phase === 'reveal') {if (key === i) b.className = 'selected'; else if (chosen === i) b.className = 'wrong'}
+                else if (chosen === i) b.className = 'selected';
+                b.onclick = () => vote(i); box.append(b);
+            }
+            $('msg').textContent = phase === 'waiting' ? '' : phase === 'reveal' ? 'Tačan odgovor je ' + abc[key] + '. ' + answer : phase === 'close' ? 'Glasanje je završeno. Kako bi obrazložio svoj izbor?' : sending ? 'Šaljem glas…' : chosen >= 0 ? 'Primljen je odgovor ' + abc[chosen] + '. Možeš da promeniš izbor.' : 'Izaberi jedan odgovor.';
+        }
+        async function request(route, data) {
+            const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 5200);
+            try {
+                const resp = await fetch('/api/class?op=' + route.slice(1) + '&s=' + encodeURIComponent(endpoint), {credentials: 'omit', method: data ? 'POST' : 'GET', cache: data ? 'no-store' : 'default', signal: ctrl.signal, headers: data ? {'Content-Type': 'application/json'} : {}, body: data ? JSON.stringify(data) : undefined});
+                if (!resp.ok) throw Error(String(resp.status));
+                return await resp.json();
+            } finally {clearTimeout(timer)}
+        }
+        async function vote(choice) {
+            if (sending || cur?.phase !== 'open') return;
+            const round = cur.round, before = revision;
+            sending = true; draw();
+            try {
+                const result = await request('/vote', {round, id, choice});
+                if (before === revision && result.round === cur.round) {
+                    chosen = result.choice; sending = false; remember(); draw(); connection(true)
+                }
+            } catch (e) {if (before === revision) {sending = false; draw(); $('msg').textContent = e.message === '409' ? 'Glasanje je završeno.' : 'Glas nije potvrđen. Izaberi odgovor još jednom.'} }
+        }
+        async function refresh() {
+            try {
+                const state = await request('/state'); connection(true);
+                const changed = state.round !== cur?.round;
+                if (changed || state.phase !== cur?.phase) {
+                    if (changed) {
+                        chosen = -1; revision++; sending = false;
+                        try {const prev = JSON.parse(sessionStorage.getItem(endpoint + '/v')); if (prev && prev[0] === state.round) chosen = prev[1]} catch { }
+                    }
+                    cur = state; draw()
+                }
+            } catch (e) {if (e.message === '404') join('Sesija je završena ili kod nije važeći.'); else connection(false)}
+            finally {if ($('join').hidden) setTimeout(refresh, 2900 + Math.random() * 600)}
+        }
+        if (/^[A-F0-9]{8}$/.test(endpoint)) refresh(); else join('Unesite kod od osam znakova sa projektora ili skenirajte QR kod.');
+    </script>
+</body>
+
+</html>

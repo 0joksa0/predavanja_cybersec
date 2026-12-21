@@ -1,0 +1,28 @@
+<!doctype html><html lang="sr-Latn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Predavač / Ko ima pristup?</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f9f6;--fg:#102723;--action:#006452;--muted:#3d5b52}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0e0f;--fg:#f5f6f3;--action:#d2fb59;--muted:#bbcac7}}
+body{margin:0;padding:2rem 6%;background:var(--bg);color:var(--fg);font:18px/1.45 system-ui,sans-serif}
+main{max-width:30rem;margin:10vh auto}h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-.058em;margin:.4em 0}
+b{font-size:.9em;color:var(--action);letter-spacing:.05em}p{color:var(--muted)}form{margin-top:2rem}
+button,input{width:100%;display:block;font:inherit;padding:.75em 1em;border-radius:.4em;box-sizing:border-box}
+input{margin:.5em 0 1em;border:1px solid var(--muted);background:transparent;color:inherit}
+button{border:none;color:var(--bg);background:var(--action);font-weight:700;cursor:pointer}button:disabled{opacity:.6}
+</style></head><body>
+<main><b>FON &nbsp; / &nbsp; PREDAVAČ</b><h1>Ko ima pristup?</h1>
+<p>Nova sesija traje četiri sata. Prijavite se pre deljenja ekrana. Taster Q otvara QR kod za studente.</p>
+<form><label for="secret">Lozinka predavača</label><input required type="password" autocomplete="current-password" id="secret" maxlength="256"><button>Otvori novu sesiju</button><p role="alert"></p></form></main>
+<script>
+const form=document.querySelector('form'),field=form.querySelector('input'),statusText=form.querySelector('p'),button=form.querySelector('button');
+form.onsubmit=async e=>{
+ e.preventDefault();button.disabled=true;statusText.textContent='Povezivanje…';
+ try{
+  const r=await fetch('/api/class?op=login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:field.value})});
+  if(r.ok){field.value='';location.replace('/api/class?op=deck');return}
+  statusText.textContent=r.status===401?'Pogrešna lozinka.':r.status===503?'Proverite Vercel promenljive i vezu sa Redis bazom.':'Prijava nije uspela. Proverite adresu projekta.';
+ }catch{statusText.textContent='Proverite internet vezu i pokušajte ponovo.'}
+ button.disabled=false;
+};
+</script></body></html>
