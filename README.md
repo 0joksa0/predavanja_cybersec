@@ -6,7 +6,7 @@ Paket za Vercel sa glasanjem preko interneta. Predavanje traje 90 minuta. U 46 s
 
 Produkciona adresa (`/`) bez ikakvih parametara prikazuje javnu, samostalnu verziju predavanja — isti slajdovi, animacije, studije slučaja, tabele pojmova i pitanja, sa značkom „Samostalno učenje“ u zaglavlju. Odgovori na pitanja ostaju u pretraživaču posetioca; ništa se ne šalje na server niti u Redis, pa stranica radi i bez aktivne sesije, bez prijave predavača i bez Upstash promenljivih. Beleške predavača i vodič nisu dostupni u ovom režimu. Ova stranica se generiše automatski pri svakom `npm run build` (i pri svakom Vercel deployu) iz istih izvornih fajlova kao i predavačka verzija — nije posebna kopija koju treba ručno održavati.
 
-Link sa QR koda i dalje otvara `/?s=KOD`, što tiho preusmerava na studentsku stranicu za glasanje (`public/vote.html`) umesto na samostalnu verziju. Ako student nema QR čitač, ručni unos koda je na `/vote.html` (ne na `/`).
+Link sa QR koda vodi direktno na `/vote.html?s=KOD`, stranicu za glasanje, a ne na koren sajta — tako svaki neuspeo skener (slab signal, aplikacija koja odseče parametre iz linka) ostavlja studenta na jasnom „unesi kod" ekranu, umesto da ga nečujno prebaci na samostalnu verziju i ostavi van glasanja a da to ne primeti. Ako student nema QR čitač, ručni unos koda je na `/vote.html` (ne na `/`).
 
 ## Postavljanje pre časa
 

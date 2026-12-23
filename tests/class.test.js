@@ -50,7 +50,7 @@ test('Dve odvojene sesije, 14 rundi, ponovljen i zakasneli glas, otkrivanje i br
  const stats=async()=>(await call('stats',undefined,cookie)).json();
  assert.equal((await state()).phase,'waiting');
  const deck=await (await call('deck',undefined,cookie)).text();
- assert.ok(deck.includes(origin+'/?s='+room)&&!deck.includes('/*CONFIG*/null')&&!deck.includes(process.env.PRESENTER_SECRET));
+ assert.ok(deck.includes(origin+'/vote.html?s='+room)&&!deck.includes('/*CONFIG*/null')&&!deck.includes(process.env.PRESENTER_SECRET));
  assert.match(await (await call('qr',undefined,cookie)).text(),/^<svg /);
  let last;
  for(const [i,p] of polls.entries()){

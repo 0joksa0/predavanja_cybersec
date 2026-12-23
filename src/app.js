@@ -52,7 +52,7 @@ function render(){
 }
 function incidentView(){
  const s=data();
- main.innerHTML='<div class="incident">'+hud(s.caseName)+heading(s.title)+'<div class="findings"><section>'+s.evidence.map(([k,v],i)=>i<=sub?'<article><h2>'+k+'</h2><p>'+v+'</p></article>':'').join('')+'</section><aside><p>'+s.question+'</p>'+(sub===3?'<div class="control">'+s.control+'</div>':'')+btn('discover',sub===3?'Od početka':sub===2?'Kako je ovo moglo da se spreči?':'Šta se zatim dogodilo?',sub===3?'minor':'btn')+'</aside></div></div>'
+ main.innerHTML='<div class="incident">'+hud(s.caseName)+heading(s.title)+'<div class="findings"><section>'+s.evidence.map(([k,v],i)=>i<=sub?'<article><h2>'+k+'</h2><p>'+v+'</p></article>':'').join('')+'</section><aside>'+(s.image?'<figure class="incidentPhoto'+(s.image.fit==='contain'?' contain':'')+'"><img src="'+s.image.src+'" alt="'+s.image.alt+'" loading="lazy"><figcaption>'+s.image.caption+' <span class="credit">'+s.image.credit+'</span></figcaption></figure>':'')+'<p>'+s.question+'</p>'+(sub===3?'<div class="control">'+s.control+'</div>':'')+btn('discover',sub===3?'Od početka':sub===2?'Kako je ovo moglo da se spreči?':'Šta se zatim dogodilo?',sub===3?'minor':'btn')+'</aside></div></div>'
 }
 function termsView(){const s=data();main.innerHTML='<div class="gloss '+(sub?'masked':'')+'">'+hud('Pojmovi / '+nm(s.ch+1))+'<div class="titleRow">'+heading(s.title)+btn('mask',sub?'Prikaži značenja':'Sakrij značenja','minor','title="K"')+'</div>'+termTable(s)+'</div>'}
 function setTheme(v){document.documentElement.dataset.theme=v;const b=$('[data-do=theme]');b.title=b.ariaLabel=(v==='light'?'Tamna':'Svetla')+' tema (T)';try{localStorage.setItem('fon-theme',v)}catch{}}

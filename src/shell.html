@@ -2095,6 +2095,41 @@
             padding-top: .7em
         }
 
+        .incidentPhoto {
+            margin: 0 0 .7em;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--line)
+        }
+
+        .incidentPhoto img {
+            display: block;
+            width: 100%;
+            max-height: 16vh;
+            object-fit: cover
+        }
+
+        .incidentPhoto.contain {
+            background: #fff
+        }
+
+        .incidentPhoto.contain img {
+            object-fit: contain
+        }
+
+        .incidentPhoto figcaption {
+            font-size: .72em;
+            color: var(--muted);
+            line-height: 1.25;
+            padding: .4em .6em
+        }
+
+        .incidentPhoto .credit {
+            display: block;
+            opacity: .8;
+            margin-top: .15em
+        }
+
         .findings aside p {
             font-size: 1.19em;
             line-height: 1.29;
@@ -2257,6 +2292,10 @@
 
             .incident .findings {
                 margin-top: .7em
+            }
+
+            .incidentPhoto {
+                display: none
             }
         }
 

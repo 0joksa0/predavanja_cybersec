@@ -121,7 +121,7 @@ async function handle(req){
  const [,room,token]=match,k=redisKey(room),owner=digest(token).toString('hex');
  if(op==='qr'||op==='deck'){
     if(await redis('HGET',k,'owner')!==owner)return err(403);
-    const link=url.origin+'/?s='+room;
+    const link=url.origin+'/vote.html?s='+room;
     if(op==='qr')return new Response(qrSvg(link),{headers:{...defaults,'Content-Type':'image/svg+xml'}});
     const config=JSON.stringify({room,url:link}).replaceAll('<','\\u003c');
     return new Response(html.replace('/*CONFIG*/null',()=>config),{headers:{...defaults,'Content-Type':'text/html;charset=utf-8'}});
